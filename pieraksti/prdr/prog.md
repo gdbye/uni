@@ -622,4 +622,174 @@ int len(char * s) {
  return i;
 }
 ```
-32 A->a
+
+### OOP
+#### OOP - Kas tas īsti ir?
+Objektorientētā programmēšana (OOP) – programmēšanas veids, kurā dati un darbības ar tiem tiek apvienoti kopējās struktūrās
+- iespēja radīt jaunus datu tipus – klases
+
+#### Kas īsti ir datu tips?
+Datu tips nosaka
+- kāda veida (un cik) vērtības drīkstēs pieņemt šī tipa mainīgie
+- kādas operacijas būs at;lautas ši tipa mainīgajiem
+
+Tips int
+- šī tipa mainīgie drīkstēs kā vērtību pieņemt vienu veselu skaitli
+- šī tipa mainīgajiem būs atļautas aritmētiskās operācijas (dalīšana tikai veselos skaitļos), ievade ar cin, izvade ar cout, ...
+
+Tips double*
+- šī tipa mainīgie drīkstēs kā vērtību pieņemt norādi uz reālu skaitli atmiņā
+- šī tipa mainīgajiem būs atļautas operācijas "[]", "*", "+", "-" , ...
+
+#### OOP un tipi
+- OOP – iespēja radīt jaunus datu tipus (sauktus par klasēm), norādot
+    - tipa (klases) vārdu
+    - kāda tipa vērtības šīs klases mainīgie (saukti par objektiem) drīkstēs pieņemt
+        - nav ierobežojuma uz vērtību skaitu un/vai to tipiem
+        - katra vērtība tiek uzdota ar klases iekšējā mainīgā (saukta par atribūtu) palīdzību
+    - kāda veida operācijas (sauktas par metodēm) šīs klases objekti drīkstēs veikt
+        - katra metode – funkcija, kas veic vajadzīgo darbību
+- Kad klase nodefinēta, to var izmantot
+    - veidot dotās klases objektus
+    - izsaukt objektiem metodes
+    - ...
+
+#### Klases piemērs
+Klases definēšana
+```cpp 
+class person {
+  char name[20];
+  int age;
+  void setName(char * s) {
+   strcpy(name,s);
+  }
+ };
+```
+Klases "person" objekta deklarēšana
+person p;
+
+```cpp
+class person {
+  char name[20];
+  int age;
+  void setName(char * s) {
+   strcpy(name,s);
+  }
+};
+
+int main() {
+  person p;
+  char s[20];
+  cout << "Ievadiet personas vārdu un vecumu: ";
+  cin >> s >> p.age;
+  p.setName(s);
+  cout << "Vārds: " << p.name << ", vecums: " << p.age << endl;
+  return 0;
+}
+```
+#### Klases elementa redzamība
+Katram klases elementam (atribūtam vai metodei) iespējams nodefinēt redzamības apgabalu
+- public – atribūts vai metode pieejama no jebkuras vietas programmā, no kuras pieejama pati klase
+- private – atribūts vai metode pieejama tikai no šīs pašas klases metodēm
+    - pēc noklusēšanas (ja atribūtam vai metodei nekas nav specificēts) redzamības apgabals ir private
+
+##### Elementu redzamības piemērs
+```cpp
+class person {
+  char firstName[20];//privāts
+ public:
+  int age; //publisks
+  void setName(char * s) {//publisks
+   strcpy(firstName, s);
+  }
+ private:
+  char lastName[20];//privāts
+ public:
+  char * getName() {//publisks
+   return firstName;
+  }
+};
+```
+```cpp
+class person {
+  char name[20];
+  int age;
+ public:
+  void setName(char * s) {
+   strcpy(name,s);
+  }
+  char * getName() {
+   return name;
+  }
+  void setAge(int x) {
+   age = x;
+  }
+  int getAge() {
+   return age;
+  }
+};
+```
+
+#### Inkapsulācija
+- Inkapsulācija ir OOP princips veidot klasēm tādus atribūtus, kas nav pa tiešo pieejami no ārpuses
+- Inkapsulācija ir viens no trijiem OOP pamata principiem
+- Inkapsulācija palīdz strukturēt datu kopumu un parādīt uz ārpusi tikai tās lietas, kas vajadzīgas, noslēpjot tehniskās detaļas
+- Inkapsulācijas lietošana ir labs programmēšanas stils, bet visu elementu padarīšana par publiskiem – slikts stils
+
+##### Inkapsulācijas piemērs
+```cpp
+//tikai funkciju prototipi ir.
+class person { 
+  char name[20];
+  int age;
+ public:
+  void setName(char *);
+  char * getName();
+  void setAge(int);
+  int getAge();
+};
+```
+```cpp
+//funkciju realizācija
+void person::setName(char * s) {
+  strcpy(name,s);
+}
+char * person::getName() {
+  return name;}
+void person::setAge(int x) {
+  age=x;
+}
+int person::getAge() {return age;}
+```
+```cpp
+// Lietojums nepareizs, nevar piekļūt pie p.name un p.age
+int main() {
+  person p;
+  strcpy(p.name,"Edgars");
+  p.age=44;
+  cout <<p.name<<" "<<p.age<<endl;
+}
+```
+
+```cpp
+// Lietojums pareizs
+int main() {
+  person p;
+  p.setName("Edgars");
+  p.setAge(44);
+  cout << p.getName() << " " << p.getAge() << endl;
+}
+```
+#### Konstruktori un destruktori
+- Konstruktors – speciāla klases metode, kura tiek automātiski izsaukta uzreiz pēc objekta radīšanas
+    - metodes nosaukums sakrīt ar klases nosaukumu
+    - metodei var būt patvaļīgs skaits parametru
+    - vienai klasei var būt definēts patvaļīgs skaits konstruktoru
+        - konstruktori atšķiras savā starpā ar parametru skaitiem
+    - konstruktora metodei neraksta nekādu atgriežamo datu tipu
+- Destruktors – speciāla klases metode, kura tiek automātiski izsaukta tieši pirms objekta likvidēšanas
+    - metodes nosaukums vienāds ar klases nosaukumu, kuram priekšā pielikts simbols ~
+    - metodei nav neviena parametra
+    - vienai klasei drīkst būt ne vairāk kā 1 destruktors
+    - destruktora metodei neraksta nekādu atgriežamo datu tipu
+

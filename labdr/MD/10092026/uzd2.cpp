@@ -97,5 +97,5 @@ int main() {
     12 25 20   |
     15 20 23   |      23
     12 20 23   |      12
-  -12 12 25 20 | Kļūdaina vērtība. Jāievada naturalu skaitli, n>=1.
+  -12 12 20 23 | Kļūdaina vērtība. Jāievada naturalu skaitli, n>=1. 12
 *******************************/
